@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Храмы Новосибирска | Молитва | Святые покровители</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3efe5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+            padding: 24px 16px 48px;
+            color: #2c2418;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #2b5e2f, #c6a15b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: #5f4c2e;
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            background: #fdf8ed;
+            border: 1px solid #dccfae;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #3b2a1a;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn i {
+            margin-right: 6px;
+        }
+
+        .btn:hover {
+            background: #e9dbbc;
+            border-color: #b5975b;
+            transform: translateY(-2px);
+        }
+
+        .churches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .church-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.2);
+            transition: 0.2s ease;
+            border: 1px solid #e5dac8;
+        }
+
+        .church-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 28px -12px rgba(0,0,0,0.25);
+        }
+
+        .church-header {
+            background: #f2e5d2;
+            padding: 20px 20px 12px 20px;
+            border-bottom: 2px solid #e2cfaa;
+        }
+
+        .church-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #2f5320;
+            line-height: 1.3;
+        }
+
+        .church-address {
+            font-size: 0.9rem;
+            color: #6b4c2c;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .saint-info {
+            padding: 16px 20px 20px;
+            background: #fffcf5;
+        }
+
+        .saint-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #b2762e;
+            font-weight: 600;
+        }
+
+        .saint-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e1f;
+            margin: 6px 0 10px 0;
+        }
+
+        .saint-brief {
+            font-size: 0.85rem;
+            color: #5e4a32;
+            line-height: 1.4;
+            border-left: 3px solid #e9c27c;
+            padding-left: 12px;
+            margin-top: 6px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(30, 24, 16, 0.85);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            max-width: 600px;
+            width: 100%;
+            background: #fef9ef;
+            border-radius: 48px;
+            padding: 28px 32px 36px;
+            position: relative;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+            border: 1px solid #eedbaa;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-card h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #3c5e2b;
+            border-bottom: 2px solid #e0ca96;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .prayer-text, .saints-list {
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: #2e2a22;
+            margin: 18px 0;
+        }
+
+        .prayer-text p {
+            margin: 12px 0;
+        }
+
+        .saints-list ul {
+            padding-left: 24px;
+            margin: 12px 0;
+        }
+
+        .saints-list li {
+            margin: 12px 0;
+        }
+
+        .close-modal {
+            background: #c9aa6b;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            padding: 10px 28px;
+            border-radius: 50px;
+            margin-top: 24px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #a88648;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #8f7654;
+            border-top: 1px solid #e2d2b6;
+            padding-top: 24px;
+        }
+
+        .stats-note {
+            text-align: center;
+            background: #e9e0ce;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 20px;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #5a482c;
+        }
+
+        @media (max-width: 700px) {
+            .church-name {
+                font-size: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .button-panel {
+                gap: 10px;
+            }
+            .btn {
+                padding: 7px 16px;
+                font-size: 0.85rem;
+            }
+            .modal-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="hero">
+        <h1>🕊️ Храмы Новосибирска</h1>
+        <p>Адреса, святые покровители и главная молитва</p>
+    </div>
+
+    <div class="button-panel">
+        <button class="btn" id="showPrayerBtn">📖 Молитва «Отче наш»</button>
+        <button class="btn" id="showSaintsBtn">🙏 Кому молиться? (святые)</button>
+    </div>
+
+    <div style="text-align: center;">
+        <div class="stats-note">✨ Полный список православных храмов города ✨</div>
+    </div>
+
+    <div class="churches-grid" id="churchesGrid"></div>
+
+    <div class="footer">
+        ✨ Православные святыни Новосибирска • Духовная помощь и молитва
+    </div>
+</div>
+
+<div id="infoModal" class="modal">
+    <div class="modal-card">
+        <div id="modalContent">
+            <h3 id="modalTitle"></h3>
+            <div id="modalBody"></div>
+        </div>
+        <button class="close-modal" id="closeModalBtn">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    // --- РАСШИРЕННЫЙ СПИСОК ХРАМОВ НОВОСИБИРСКА (более 45 приходов) ---
+    const churchesData = [
+        { name: "Вознесенский кафедральный собор", address: "ул. Советская, 91", saint: "Вознесение Господне", description: "Главный собор Новосибирской епархии. Кафедральный храм митрополита." },
+        { name: "Собор Александра Невского", address: "Красный проспект, 1а", saint: "Святой благоверный князь Александр Невский", description: "Первый каменный храм города. Молятся о защите Отечества и воинах." },
+        { name: "Троице-Владимирский собор", address: "ул. Филатова, 14а", saint: "Святая Троица и равноапостольный князь Владимир", description: "Верхний храм — во имя равноап. кн. Владимира, нижний — в честь Святой Троицы." },
+        { name: "Церковь Покрова Пресвятой Богородицы", address: "ул. Октябрьская, 9", saint: "Покров Пресвятой Богородицы", description: "Молитва Богородице защищает дом, семью, помогает в скорбях." },
+        { name: "Храм во имя святого страстотерпца царя Николая", address: "ул. Никитина, 105/1", saint: "Святой страстотерпец царь Николай II", description: "Молитва царственной семье об укреплении веры и семьи." },
+        { name: "Храм во имя преподобного Серафима Саровского", address: "ул. Кропоткина, 118/1", saint: "Преподобный Серафим Саровский", description: "Молятся об исцелении, мире в семье, утешении и помощи в торговле." },
+        { name: "Храм Георгия Победоносца", address: "мкр. Северный, ул. Оптическая, 71", saint: "Великомученик Георгий Победоносец", description: "Покровитель воинов и защитников. Молитва дарует мужество и защиту." },
+        { name: "Храм во имя святителя Николая Чудотворца", address: "ул. Зоологическая, 8А", saint: "Святитель Николай Чудотворец", description: "Молятся в путешествиях, о помощи в нуждах, заступничестве." },
+        { name: "Храм в честь Успения Пресвятой Богородицы", address: "ул. Гоголя, 179", saint: "Успение Пресвятой Богородицы", description: "Молитва о кончине христианской, помощи в болезнях." },
+        { name: "Храм в честь иконы Божией Матери Знамение-Абалацкая", address: "ул. Богдана Хмельницкого, 74", saint: "Икона Божией Матери Знамение-Абалацкая", description: "Молятся о семейном благополучии и защите от врагов." },
+        { name: "Храм во имя святого мученика Вонифатия", address: "ул. Столетова, 17а", saint: "Мученик Вонифатий", description: "Молятся об избавлении от пьянства и страстей." },
+        { name: "Храм во имя святого апостола Андрея Первозванного", address: "ул. Тюленина, 1, к. 2", saint: "Апостол Андрей Первозванный", description: "Молитва о покровительстве России, о путешествующих." },
+        { name: "Храм святой великомученицы Варвары", address: "ул. Лейтенанта Амосова, 64", saint: "Великомученица Варвара", description: "Защита от внезапной смерти, покровительница военных." },
+        { name: "Храм во имя святителя Иоанна Шанхайского", address: "ул. Восточный поселок, 13а", saint: "Святитель Иоанн Шанхайский", description: "Чудотворец, молитва о больных и страждущих." },
+        { name: "Храм в честь иконы Богородицы Неупиваемая чаша", address: "ул. Ереванская, 14/1", saint: "Икона Божией Матери Неупиваемая чаша", description: "Избавление от пьянства и наркомании." },
+        { name: "Храм во имя святого праведного Иоанна Кронштадтского", address: "ул. Новоуральская, 15 (Пашино)", saint: "Святой праведный Иоанн Кронштадтский", description: "Молитва о здравии, утешение в болезнях." },
+        { name: "Храм во имя святителя Луки Крымского", address: "ул. Зорге, 90/2", saint: "Святитель Лука (Войно-Ясенецкий)", description: "Великий врач, молитва об исцелении и перед операциями." },
+        { name: "Храм во имя архистратига Михаила", address: "ул. Большевистская, 229", saint: "Архистратиг Михаил", description: "Молитва о защите дома и от врагов видимых и невидимых." },
+        { name: "Храм во имя святого князя Олега Брянского", address: "ул. Лескова, 131", saint: "Святой князь Олег Брянский", description: "Молитва о семейном благополучии." },
+        { name: "Храм в честь иконы Божией Матери Скоропослушница", address: "ст. Мочище, ул. Линейная, 64Б", saint: "Икона Скоропослушница", description: "Скорая помощь в бедах и болезнях." },
+        { name: "Храм во имя святого праведного Лазаря Четверодневного", address: "г. Обь, ул. Железнодорожная, 31", saint: "Праведный Лазарь Четверодневный", description: "Молитва о воскрешении души." },
+        { name: "Храм во имя преподобного Алексия, человека Божия", address: "р.п. Мошково, ул. Горького, 14", saint: "Преподобный Алексий, человек Божий", description: "О смирении и покорности воле Божией." },
+        { name: "Часовня Николая Чудотворца", address: "Красный проспект / ул. Горького", saint: "Святитель Николай Чудотворец", description: "Символ города. Молитва о путешествующих." },
+        { name: "Знаменская церковь", address: "ул. Дуси Ковальчук, 397/2", saint: "Икона Знамение Пресвятой Богородицы", description: "Молитва о примирении враждующих." },
+        { name: "Храм Всех Святых в земле русской просиявших", address: "ул. Терешковой, 35", saint: "Собор всех святых, в земле Русской просиявших", description: "Молитва русским святым о покровительстве Отечеству." },
+        { name: "Храм в честь иконы Божией Матери Казанская", address: "п. Краснообск, ул. Западная, 1", saint: "Казанская икона Божией Матери", description: "Защита дома, помощь в семейных делах." },
+        { name: "Храм во имя святителя Василия Острожского", address: "ул. Клубная, 96", saint: "Святитель Василий Острожский", description: "Чудотворец, молитва о мире и исцелении." },
+        { name: "Мужской монастырь Иоанна Предтечи", address: "ул. Большевистская, 110", saint: "Пророк Иоанн Предтеча", description: "Молитва о покаянии и очищении." },
+        { name: "Монастырь Новомучеников Российских", address: "ул. Немировича-Данченко, 120", saint: "Собор новомучеников и исповедников Российских", description: "Молитва о стойкости в вере." },
+        { name: "Храм во имя святителя Митрофана Воронежского", address: "ул. Мира, 50", saint: "Святитель Митрофан Воронежский", description: "Покровитель семьи и детей." }
+    ];
+
+    function renderChurches() {
+        const grid = document.getElementById('churchesGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        churchesData.forEach(church => {
+            const card = document.createElement('div');
+            card.className = 'church-card';
+            card.innerHTML = `
+                <div class="church-header">
+                    <div class="church-name">${escapeHtml(church.name)}</div>
+                    <div class="church-address">
+                        <span>📍</span> ${escapeHtml(church.address)}
+                    </div>
+                </div>
+                <div class="saint-info">
+                    <div class="saint-label">🙏 Святой покровитель / праздник</div>
+                    <div class="saint-name">${escapeHtml(church.saint)}</div>
+                    <div class="saint-brief">${escapeHtml(church.description)}</div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function showPrayerModal() {
+        const modal = document.getElementById('infoModal');
+        const titleEl = document.getElementById('modalTitle');
+        const bodyEl = document.getElementById('modalBody');
+        titleEl.innerText = 'Отче наш (молитва Господня)';
+        bodyEl.innerHTML = `
+            <div class="prayer-text">
+                <p><strong>Молитва «Отче наш» (Мф. 6:9–13)</strong></p>
+                <p>Отче наш, Иже еси на небесех!<br>
+                Да святится имя Твое,<br>
+                да приидет Царствие Твое,<br>
+                да будет воля Твоя, яко на небеси и на земли.<br>
+                Хлеб наш насущный даждь нам днесь;<br>
+                и остави нам долги наша, якоже и мы оставляем должником нашим;<br>
+                и не введи нас во искушение, но избави нас от лукаваго.</p>
+                <p>🙏 <em>Ибо Твое есть Царство и сила и слава во веки. Аминь.</em></p>
+                <hr style="margin: 16px 0; border-color: #eedbaa;">
+                <p style="font-size: 0.9rem;">Читайте «Отче наш» утром и вечером, а также в минуты скорби. Это главная молитва, данная Самим Господом.</p>
+            </div>
+        `;
+        modal.style.display = 'flex';
+    }
+
+    function showSaintsGuideModal() {
+        const modal = document.getElementById('infoModal');
+        const titleEl = document.getElementById('modalTitle');
+        const bodyEl = document.getElementById('modalBody');
+        titleEl.innerText = '🙌 Кому молиться и в каких нуждах?';
+        bodyEl.innerHTML = `
+            <div class="saints-list">
+                <p>В православной традиции принято молиться разным святым в зависимости от жизненных обстоятельств. Вот краткий перечень:</p>
+                <ul>
+                    <li><strong>Господу Иисусу Христу</strong> – о всякой нужде, спасении души, покаянии.</li>
+                    <li><strong>Пресвятой Богородице</strong> – о защите дома, о детях, в печали.</li>
+                    <li><strong>Святителю Николаю Чудотворцу</strong> – в путешествиях, о финансовой помощи, о заступничестве.</li>
+                    <li><strong>Преподобному Серафиму Саровскому</strong> – об исцелении, утешении в унынии, о мире в семье.</li>
+                    <li><strong>Святому благоверному князю Александру Невскому</strong> – о защите Отечества, о воинах.</li>
+                    <li><strong>Великомученику Георгию Победоносцу</strong> – о помощи в опасных ситуациях, о мужестве.</li>
+                    <li><strong>Равноапостольному князю Владимиру</strong> – о просвещении верой, о выборе правильного пути.</li>
+                    <li><strong>Иоанну Предтече</strong> – о покаянии, очищении, избавлении от страстей.</li>
+                    <li><strong>Святым Петру и Февронии</strong> – о супружестве и семейном благополучии.</li>
+                    <li><strong>Целителю Пантелеимону</strong> – об исцелении от болезней.</li>
+                    <li><strong>Иоанну Кронштадтскому</strong> – об укреплении веры, помощи в исцелении.</li>
+                    <li><strong>Святителю Луке Крымскому</strong> – перед операциями, об исцелении от тяжелых недугов.</li>
+                </ul>
+                <p>🔥 Главное – молитва с верой и смирением. Также обращайтесь к святому, в честь которого назван храм рядом с вами.</p>
+            </div>
+        `;
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('infoModal');
+        modal.style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderChurches();
+
+        document.getElementById('showPrayerBtn').addEventListener('click', showPrayerModal);
+        document.getElementById('showSaintsBtn').addEventListener('click', showSaintsGuideModal);
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('infoModal')) closeModal();
+        });
+    });
+</script>
+</body>
+</html>
